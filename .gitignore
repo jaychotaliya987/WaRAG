@@ -1,3 +1,16 @@
 ## Environments
 
 venv/ 
+
+## Editors 
+
+.vscode/
+.idea/
+.vs/
+
+## Caches
+
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
