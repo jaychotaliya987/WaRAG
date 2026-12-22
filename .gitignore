@@ -14,3 +14,8 @@ venv/
 *.pyc
 *.pyo
 *.pyd
+
+## Datasets
+
+Items/
+node_modules/
