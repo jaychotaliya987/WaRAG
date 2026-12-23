@@ -94,10 +94,6 @@ def clean_wiki_text(text: str) -> str:
     text = text.replace("\xa0", " ")
     text = re.sub(r"[ \t]+", " ", text)
 
-    # Remove navigation text before the actual article
-    start_marker = "Wisp Prime Description"
-    if start_marker in text:
-        text = text[text.index(start_marker):]
 
     # Remove maintenance and editing notices
     text = re.sub(r"📝.*", "", text)

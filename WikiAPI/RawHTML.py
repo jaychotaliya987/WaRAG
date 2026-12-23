@@ -1,49 +1,38 @@
 
-import httpx
-from bs4 import BeautifulSoup
 import asyncio
+import httpx
+from pathlib import Path
 
-HEADERS = {
-    "User-Agent": "WarframeRAG/0.1 (personal research project)"
-}
+WIKI_URL = "https://wiki.warframe.com/w/Wisp/Prime"
 
-async def fetch_wiki_page(title: str):
-    url = "https://wiki.warframe.com/w/" + title.replace(" ", "_")
+OUTPUT_DIR = Path("Data/Wiki/raw")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+async def fetch_page(url: str):
+    headers = {
+        "User-Agent": "WaRAG/0.1 (personal research project)"
+    }
 
     async with httpx.AsyncClient(
-        headers=HEADERS,
         follow_redirects=True,
         timeout=30
     ) as client:
-
-        response = await client.get(url)
+        response = await client.get(url, headers=headers)
         response.raise_for_status()
 
-        soup = BeautifulSoup(response.text, "html.parser")
-
-        # Remove irrelevant page elements
-        for element in soup.select(
-            "script, style, nav, footer, header, .mw-editsection"
-        ):
-            element.decompose()
-
-        content = soup.select_one(
-            "#mw-content-text"
-        )
-
-        if content is None:
-            raise ValueError("Wiki article content not found")
-
-        return content.get_text(
-            separator="\n",
-            strip=True
-        )
+        return response.text, str(response.url)
 
 
 async def main():
-    content = await fetch_wiki_page("Wisp_Prime")
+    html, final_url = await fetch_page(WIKI_URL)
 
-    print(content[:5000])
+    output_file = OUTPUT_DIR / "wisp_prime.html"
+    output_file.write_text(html, encoding="utf-8")
+
+    print("Page retrieved successfully.")
+    print("Final URL:", final_url)
+    print("HTML characters:", len(html))
+    print("Saved to:", output_file)
 
 
 if __name__ == "__main__":

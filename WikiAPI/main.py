@@ -1,7 +1,7 @@
 
 import asyncio
 
-from RawHTML import fetch_wiki_page
+from RawHTML import fetch_page
 from wikicleaner import clean_wiki_html
 from wikicleaner import clean_wiki_text
 
@@ -9,7 +9,7 @@ from wikicleaner import clean_wiki_text
 async def main():
 
     # STEP 1: Retrieve raw HTML
-    raw_html = await fetch_wiki_page("Coda_Bassocyst")
+    raw_html = await fetch_page("wisp")
 
     print("HTML retrieved successfully!")
 
@@ -20,7 +20,7 @@ async def main():
 
     # STEP 3: Save cleaned text
     with open(
-        "wisp_prime.txt",
+        "wisp.txt",
         "w",
         encoding="utf-8"
     ) as file:
